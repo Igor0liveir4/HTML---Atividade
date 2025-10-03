@@ -5,107 +5,86 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Curiosidades sobre Carros</title>
-
-  <!-- Favicon (ícone da aba do navegador) -->
+  
+  <!-- Ícone da aba do navegador -->
   <link rel="icon" type="image/png" href="img/carro.png" />
 
   <style>
+    /* Estilos gerais */
     body {
-      background-color: #F5FFFA;
+      background-color: #F0FFFF;
       font-family: Arial, sans-serif;
       margin: 0;
       padding: 20px;
     }
 
+    /* Título principal */
     h1 {
       text-align: center;
       color: rgb(5, 119, 119);
     }
 
-    h2 {
+    /* Cores padrão para textos */
+    h2, h3, h4, p {
       color: #696969;
     }
 
-    h3 {
-      margin-top: 0;
-    }
-
-    h4 {
-      text-align: justify;
-    }
-
-    p {
-      color: black;
-    }
-
-    .intro {
+    /* Estilo do parágrafo de introdução e poema */
+    .intro, .poema, footer p {
       text-align: center;
-      color: black;
-      margin-bottom: 40px;
+      margin-bottom: 30px;
     }
 
-    .container,
-    .carro-bloco {
-      display: flex;
+    /* Container dos carros: Koenigsegg + blocos */
+    .container, .carro-bloco {
+      display: flex;              /* Coloca imagem e texto lado a lado */
+      gap: 30px;                  /* Espaço entre imagem e texto */
+      margin-bottom: 40px;        /* Espaço abaixo de cada bloco */
+      flex-wrap: wrap;            /* Permite quebra de linha em telas menores */
       align-items: flex-start;
-      gap: 30px;
-      margin-bottom: 40px;
-      flex-wrap: wrap;
     }
 
-    .texto,
-    .carro-texto {
+    /* Texto ao lado das imagens */
+    .texto, .carro-texto {
       flex: 1;
-      color: #696969;
       font-size: 16px;
       line-height: 1.6;
       min-width: 300px;
     }
 
-    .imagem img,
-    .carro-img img {
+    /* Estilo geral para todas as imagens */
+    img {
       max-width: 100%;
       width: 500px;
       height: auto;
       border-radius: 8px;
 
-      /* efeito de zoom + levantar */
-      position: relative;
+      /* Efeito hover (zoom e sombra) */
       transition: transform 0.3s ease, box-shadow 0.3s ease;
-      will-change: transform;
     }
 
-    .imagem img:hover,
-    .carro-img img:hover {
+    /* Efeito visual ao passar o mouse sobre a imagem */
+    img:hover {
       transform: scale(1.06) translateY(-6px);
-      z-index: 10;
       box-shadow: 0 12px 25px rgba(0, 0, 0, 0.25);
       cursor: pointer;
     }
 
-    .poema {
-      color: #696969;
-      line-height: 1.6;
-      margin-bottom: 30px;
-    }
-
+    /* Título da seção "Outros Carros" */
     .secao-carros {
-      margin-top: 60px;
-      margin-bottom: 30px;
+      margin: 60px 0 30px;
       text-align: center;
     }
 
+    /* Responsividade para celulares e tablets */
     @media (max-width: 768px) {
-
-      .container,
-      .carro-bloco {
-        flex-direction: column;
+      .container, .carro-bloco {
+        flex-direction: column;       /* Empilha elementos verticalmente */
         align-items: center;
       }
 
-      .imagem img,
-      .carro-img img {
-        width: 100%;
+      img {
+        width: 100%;                  /* Faz a imagem ocupar toda a largura disponível */
       }
     }
   </style>
@@ -113,144 +92,92 @@
 
 <body>
 
+  <!-- Cabeçalho principal -->
   <h1>🚗 Curiosidades sobre carros</h1>
+
+  <!-- Parágrafo de introdução -->
   <p class="intro">
-    Bem-vindo ao AutoFoco! Aqui você encontra tudo sobre carros: lançamentos, curiosidades, história,
-    comparativos, esportivos, clássicos e muito mais. Se você é apaixonado por motores, velocidade e
-    design automotivo, este é o seu lugar.
+    Bem-vindo ao AutoFoco! Aqui você encontra tudo sobre carros: lançamentos, curiosidades, história e muito mais.
   </p>
 
-  <!-- Koenigsegg -->
+  <!-- Bloco: Koenigsegg Jesko Absolut -->
   <div class="container">
-    <div class="imagem">
-      <img src="IMG/Koenigsegg.png" alt="Koenigsegg Jesko Absolut" />
-    </div>
+    <img src="img/Koenigsegg.png" alt="Koenigsegg Jesko Absolut" />
     <div class="texto">
       <h2>Koenigsegg Jesko Absolut</h2>
-      <p style="color: #696969;">
-        Aqui vemos uma obra-prima feita por Christian von Koenigsegg.<br>
-        Ele fundou a marca Koenigsegg. Também deve a ideia de criar o Jesko Absolut, <br>
-        Este carro é conhecido por ser um dos mais rápidos do mundo até mais que um Fórmula 1,<br>
-        devido a isso ele é proibido ou restrito em varios países como EUA, China entre outros.
+      <p>
+        Obra-prima de Christian von Koenigsegg, o Jesko Absolut é um dos carros mais rápidos do mundo — até mais que um Fórmula 1.
+        Por isso, é proibido ou restrito em vários países como EUA e China.
       </p>
     </div>
   </div>
 
-  <!-- POEMA -->
+  <!-- Poema sobre carros -->
   <h4>Um Pequeno Poema sobre Carros...</h4>
   <div class="poema">
     <p>O cheiro de combustível, <br> Partida foi dada, <br> Supera o impossível, <br> Alinha na largada.</p>
-    <p>Arrepia a alma, <br> sobe o giro do motor, <br> bela embreagem no pistão. <br> Do vento já sinto o sabor.</p>
-    <p>Embaralha aquela lenta, <br> Lágrima no olho, <br> do original ao tunado <br> turbo ou aspirado.</p>
-    <p>Do pinheirinho ao farol <br> Até o verde ansioso <br> Do 6 cilindro ao V8 <br> até do 4 em linha fui orgulhoso.</p>
-    <p>Adrenalina amiga minha, <br> Saudade tenho! <br> Sem rodas porém recuo... <br> te ver na chegada é minha linha!</p>
-    <p>Meu popular me acanha <br> de corrida meu coração ganha <br> Velocidade me espera, <br> mais rápido mais rápido,
-      quem me dera!<br>
-      Se for corrida, que seja na pista...</p>
+    <p>Arrepia a alma, <br> Sobe o giro do motor, <br> Bela embreagem no pistão. <br> Do vento já sinto o sabor.</p>
+    <p>Do pinheirinho ao farol, <br> Até o verde ansioso, <br> Do 6 cilindros ao V8, <br> Orgulho no 4 em linha vigoroso.</p>
+    <p>Se for corrida, que seja na pista...</p>
   </div>
 
-  <!-- OUTROS CARROS COM TEXTO AO LADO -->
+  <!-- Título da seção de carros -->
   <h2 class="secao-carros">Outros Carros Incríveis</h2>
 
+  <!-- Bloco de carro (componentes reutilizáveis) -->
   <div class="carro-bloco">
-    <div class="carro-img">
-      <img src="img/r35.webp" alt="R35 GTR" />
-    </div>
+    <img src="img/r35.webp" alt="R35 GTR" />
     <div class="carro-texto">
       <h3>Nissan GTR R35</h3>
-      <p style="color: #696969;">
-        Um dos carros japoneses mais lendários da nova geração. Equipado com um motor V6 biturbo, o GTR R35 é famoso
-        pela sua aceleração brutal e tecnologia de tração integral. <br>
-        Uma curisosidade sobre ele é que ele marcou a separação da linha Skyline, sendo o primeiro GT-R a não usar o
-        nome "Skyline"
-      </p>
+      <p>Motor V6 biturbo, tração integral e aceleração brutal. Primeiro GT-R sem o nome "Skyline".</p>
     </div>
   </div>
 
   <div class="carro-bloco">
-    <div class="carro-img">
-      <img src="img/supra.mk4.jpg" alt="Supra MK4" />
-    </div>
+    <img src="img/supra.mk4.jpg" alt="Supra MK4" />
     <div class="carro-texto">
       <h3>Toyota Supra MK4</h3>
-      <p style="color: #696969;">
-        O Toyota Supra MK4 (A80), produzido entre 1993 e 2002, é um dos carros esportivos japoneses mais icônicos de
-        todos os tempos. Equipado com o lendário motor 2JZ-GTE biturbo <br>
-        de 3.0L, ficou famoso por sua resistência e enorme potencial de preparação, podendo suportar mais de 1000 cv com
-        modificações. Embora a potência oficial fosse limitada a 276 cv <br>
-        no Japão (devido a um acordo entre montadoras), testes mostraram que o carro entregava bem mais, chegando a
-        cerca de 340 cv nas versões americanas. O Supra MK4 ficou <br>
-        ainda mais popular após aparecer no filme "Velozes e Furiosos" (2001), onde foi pilotado por Brian O’Conner
-        (Paul Walker), marcando para sempre a cultura automotiva. Em relação <br>
-        à legalidade, o modelo já foi proibido em alguns países por não atender a normas ambientais ou de segurança. Nos
-        EUA, por exemplo, só se tornou legal para importação após <br>
-        completar 25 anos de fabricação. Mesmo assim, o Supra MK4 continua sendo um símbolo entre entusiastas, tuners e
-        fãs de carros JDM no mundo todo.
-      </p>
+      <p>O lendário 2JZ-GTE, fama nos filmes e na cultura JDM. Potencial para mais de 1000cv com modificações.</p>
     </div>
   </div>
 
   <div class="carro-bloco">
-    <div class="carro-img">
-      <img src="img/mazda rx7" alt="Mazda RX-7" />
-    </div>
+    <img src="img/mazda rx7" alt="Mazda RX-7" />
     <div class="carro-texto">
       <h3>Mazda RX-7</h3>
-      <p style="color: #696969;">
-        O RX-7 é conhecido pelo seu motor rotativo Wankel, que é muito diferente dos motores convencionais. Em vez de
-        pistões, ele usa um rotor triangular <br>
-        que gira dentro de uma câmara oval, oferecendo uma rotação suave e alta rotação, o que lhe confere uma
-        sonoridade única e um desempenho ágil.
-      </p>
+      <p>Famoso motor rotativo Wankel, som único e alta rotação. Ícone entre os JDMs.</p>
     </div>
   </div>
 
   <div class="carro-bloco">
-    <div class="carro-img">
-      <img src="img/dodge-challenger.jpg" alt="Dodge Challenger" />
-    </div>
+    <img src="img/dodge-challenger.jpg" alt="Dodge Challenger" />
     <div class="carro-texto">
       <h3>Dodge Challenger SRT</h3>
-      <p style="color: #696969;">
-        O Challenger de última geração, especialmente o modelo Hellcat, possui uma versão do motor V8 HEMI que entrega
-        incríveis 717 cavalos de potência. Mas uma curiosidade interessante <br>
-        é que o Hellcat foi desenvolvido com uma abordagem de "brutalidade", inspirado nos muscle cars dos anos 70, o
-        que torna o carro uma homenagem aos modelos de performance clássicos da Dodge.
-      </p>
+      <p>Motor V8 HEMI Hellcat de 717cv. Brutalidade inspirada nos muscle cars dos anos 70.</p>
     </div>
   </div>
 
   <div class="carro-bloco">
-    <div class="carro-img">
-      <img src="img/BMW-M4.webp" alt="BMW M4" />
-    </div>
+    <img src="img/BMW-M4.webp" alt="BMW M4" />
     <div class="carro-texto">
       <h3>BMW M4</h3>
-      <p style="color: #696969;">
-        O M4, com seu motor inline-6 turboalimentado, foi o primeiro M3/M4 da história a abandonar os motores
-        atmosféricos para se adaptar às novas normas de emissões e performance. <br>
-        Porém, o que muitos não sabem é que a BMW, ao desenvolver o M4, focou em equilibrar desempenho com conforto,
-        resultando em um dos carros mais refinados, mas ainda extremamente focados em pistas.
-      </p>
+      <p>Motor inline-6 turbo. Mistura de luxo com performance extrema para pistas e ruas.</p>
     </div>
   </div>
 
   <div class="carro-bloco">
-    <div class="carro-img">
-      <img src="img/mclaren.jpg" alt="McLaren" />
-    </div>
+    <img src="img/mclaren.jpg" alt="McLaren Senna" />
     <div class="carro-texto">
       <h3>McLaren Senna</h3>
-      <p style="color: #696969;">
-        A McLaren Senna é um supercarro que foi nomeado em homenagem ao lendário piloto de Fórmula 1 Ayrton Senna. Uma
-        curiosidade sobre o Senna é que ele foi projetado com foco total <br>
-        em desempenho em pista, ao ponto de seu conforto e recursos para o dia a dia serem mínimos, com o objetivo de
-        ser quase um "carro de corrida para a rua". Com 800 cavalos de potência e uma estrutura ultraleve, o Senna é um
-        dos carros mais focados e rápidos do mundo.
-      </p>
+      <p>Homenagem a Ayrton Senna. Superleve, 800cv e feito para as pistas. Quase um carro de corrida legalizado.</p>
     </div>
   </div>
 
-</body>
+  <!-- Rodapé -->
+  <footer>
+    <p>&copy; 2025 AutoFoco. Todos os direitos reservados.</p>
+    <p>Desenvolvido por Igor Oliveira Goçalves</p>
+  </footer>
 
+</body>
 </html>
